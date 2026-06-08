@@ -29,19 +29,19 @@ export default function FavoritesPage() {
                     ))}
                 </div>
             ) : (
-                <div className="flex flex-col items-center justify-center py-32 text-center space-y-4 bg-secondary/50 rounded-2xl border border-white/5 border-dashed">
-                    <div className="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center">
-                        <Heart className="w-8 h-8 text-muted" />
+                <div className="flex flex-col items-center justify-center py-32 text-center space-y-4 bg-secondary rounded-2xl border border-white/5 border-dashed shadow-2xl">
+                    <div className="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center border border-white/10">
+                        <Heart className="w-8 h-8 text-accent animate-pulse" />
                     </div>
                     <div>
                         <h2 className="text-xl font-bold">No favorites yet</h2>
-                        <p className="text-muted max-w-sm mx-auto mt-2">
+                        <p className="text-muted max-w-sm mx-auto mt-2 text-sm leading-relaxed">
                             Heart channels while browsing to add them to your personalized list for quick access.
                         </p>
                     </div>
                     <Link
                         href="/"
-                        className="px-6 py-2 bg-white text-black font-bold rounded-full hover:bg-gray-200 transition-colors"
+                        className="px-6 py-3 bg-accent hover:bg-accent/90 text-white font-bold rounded-xl transition-all shadow-lg shadow-accent/20 hover:scale-105 active:scale-95 text-sm cursor-pointer"
                     >
                         Browse Channels
                     </Link>

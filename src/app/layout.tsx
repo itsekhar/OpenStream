@@ -22,7 +22,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`${inter.className} antialiased bg-[#0f1419] text-white min-h-screen`}
+        className={`${inter.className} antialiased bg-background text-white min-h-screen`}
       >
         <Header />
         <div className="flex pt-16 min-h-screen">

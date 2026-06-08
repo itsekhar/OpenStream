@@ -19,27 +19,21 @@ export default function Sidebar() {
 
     return (
         <>
-            {/* Mobile Overlay */}
+            {/* Fixed Overlay backdrop when open */}
             {isSidebarOpen && (
                 <div
-                    className="fixed inset-0 bg-black/60 z-30 md:hidden backdrop-blur-sm"
+                    className="fixed inset-0 bg-black/75 z-40 backdrop-blur-sm transition-all duration-300"
                     onClick={() => useStore.getState().toggleSidebar()}
                 />
             )}
 
             <aside
                 className={cn(
-                    'bg-[#0f1419] border-r border-white/10 transition-all duration-300 z-40 overflow-hidden flex flex-col shadow-2xl',
-                    // Mobile: Fixed overlay
-                    'fixed top-16 left-0 bottom-0 md:sticky md:top-16 md:h-[calc(100vh-4rem)] md:shrink-0',
-                    // Width logic
-                    !isSidebarOpen && '-translate-x-full md:translate-x-0 w-64', // Mobile hide (collapsed)
-                    isSidebarOpen ? 'translate-x-0 w-64' : '', // Mobile show (expanded)
-                    // Desktop width overrides
-                    isSidebarOpen ? 'md:w-64' : 'md:w-20' // Standard 5rem (80px) for robust centering
+                    'bg-[#0a0b0d] border-r border-white/10 transition-all duration-300 z-50 overflow-hidden flex flex-col shadow-2xl shadow-black/80',
+                    'fixed top-16 left-0 bottom-0 h-[calc(100vh-4rem)] w-64 shrink-0',
+                    isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
                 )}
             >
-                {/* Content inner wrapper */}
                 {/* Content inner wrapper - Fixed width to prevent reflow */}
                 <div className="flex flex-col h-full w-64 min-w-[16rem]">
 
@@ -47,18 +41,15 @@ export default function Sidebar() {
                         <div className="py-6 px-3 space-y-6">
                             {/* Main Navigation */}
                             <div className="space-y-2">
-                                {/* Menu Label - Fades out when collapsed */}
-                                <h3 className={cn(
-                                    "text-xs font-bold text-muted/50 uppercase tracking-wider mb-2 px-4 transition-all duration-300 h-4 whitespace-nowrap overflow-hidden",
-                                    !isSidebarOpen ? "md:opacity-0 md:h-0 mb-0" : "opacity-100"
-                                )}>
+                                {/* Menu Label */}
+                                <h3 className="text-xs font-bold text-muted/50 uppercase tracking-wider mb-2 px-4 whitespace-nowrap overflow-hidden">
                                     Menu
                                 </h3>
 
-                                <NavItem icon={Home} label="Home" href="/" active={pathname === '/'} collapsed={!isSidebarOpen} />
-                                <NavItem icon={Tv} label="Live TV" href="/watch/ch-1" active={pathname.startsWith('/watch')} collapsed={!isSidebarOpen} />
-                                <NavItem icon={Compass} label="Guide" href="/guide" active={pathname === '/guide'} collapsed={!isSidebarOpen} />
-                                <NavItem icon={Heart} label="Favorites" href="/favorites" active={pathname === '/favorites'} collapsed={!isSidebarOpen} />
+                                <NavItem icon={Home} label="Home" href="/" active={pathname === '/'} collapsed={false} />
+                                <NavItem icon={Tv} label="Live TV" href="/watch/ch-1" active={pathname.startsWith('/watch')} collapsed={false} />
+                                <NavItem icon={Compass} label="Guide" href="/guide" active={pathname === '/guide'} collapsed={false} />
+                                <NavItem icon={Heart} label="Favorites" href="/favorites" active={pathname === '/favorites'} collapsed={false} />
                             </div>
 
                             {/* Suggestions - Grouped by Category */}
@@ -98,7 +89,7 @@ export default function Sidebar() {
 
                     {/* Footer / Settings */}
                     <div className="p-3 border-t border-white/5 bg-white/5 space-y-3">
-                        <NavItem icon={Settings} label="Settings" href="/settings" collapsed={!isSidebarOpen} />
+                        <NavItem icon={Settings} label="Settings" href="/settings" collapsed={false} />
 
                         {/* Developer Credit */}
                         <div className={cn(
@@ -107,12 +98,12 @@ export default function Sidebar() {
                         )}>
                             <p className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider mb-0.5">Developed by</p>
                             <a
-                                href="https://www.linkedin.com/in/theshibaprasad/"
+                                href="https://www.linkedin.com/in/lchandrasekhar/"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="text-xs font-bold text-white/80 hover:text-accent transition-colors block"
                             >
-                                Shiba Prasad Swain
+                                L Chandra Sekhar
                             </a>
                         </div>
                     </div>

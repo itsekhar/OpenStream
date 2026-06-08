@@ -54,8 +54,8 @@ export default function WatchPage() {
 
     return (
         <div className="max-w-[1600px] mx-auto space-y-6 animate-in fade-in duration-500">
-            <Link href="/" className="inline-flex items-center gap-2 text-muted hover:text-white transition-colors">
-                <ArrowLeft className="w-4 h-4" />
+            <Link href="/" className="inline-flex items-center gap-2 text-muted hover:text-white transition-colors text-sm font-semibold mb-2">
+                <ArrowLeft className="w-4 h-4 text-accent animate-pulse" />
                 Back to Browse
             </Link>
 
@@ -63,7 +63,7 @@ export default function WatchPage() {
                 {/* Main Content (Player + Info) */}
                 <div className="lg:col-span-2 space-y-6">
                     {/* Video Player */}
-                    <div className="aspect-video bg-black rounded-xl overflow-hidden shadow-2xl mb-8 relative group">
+                    <div className="aspect-video bg-black rounded-xl overflow-hidden shadow-2xl relative group border border-white/5">
                         <VideoPlayer
                             src={channel.streamUrl}
                             type={channel.streamType}
@@ -72,12 +72,12 @@ export default function WatchPage() {
                         />
 
                         {/* Overlay Gradient on Hover */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
                     </div>
 
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-4">
-                            <div className="w-16 h-16 bg-white rounded-lg p-2 flex items-center justify-center relative">
+                            <div className="w-16 h-16 bg-white rounded-xl p-2 flex items-center justify-center relative shadow-lg">
                                 <Image
                                     src={channel.logo}
                                     alt={channel.name}
@@ -88,12 +88,13 @@ export default function WatchPage() {
                                 />
                             </div>
                             <div>
-                                <h1 className="text-3xl font-bold">{channel.name}</h1>
-                                <div className="flex items-center gap-2">
-                                    <span className="px-2 py-0.5 rounded bg-red-600 text-[10px] font-bold text-white animate-pulse">
+                                <h1 className="text-3xl font-black text-white tracking-tight">{channel.name}</h1>
+                                <div className="flex items-center gap-2 mt-1">
+                                    <span className="px-2 py-0.5 rounded bg-accent text-[9px] font-black text-white tracking-wider uppercase flex items-center gap-1 shadow-md shadow-accent/20 animate-pulse">
+                                        <span className="w-1 h-1 rounded-full bg-white animate-ping" />
                                         LIVE
                                     </span>
-                                    <span className="text-muted text-sm">CH {channel.number}</span>
+                                    <span className="text-muted text-xs font-bold">CH {channel.number}</span>
                                 </div>
                             </div>
                         </div>

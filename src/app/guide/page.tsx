@@ -15,7 +15,7 @@ export default function GuidePage() {
                 </div>
             </div>
 
-            <div className="flex-1 border-t border-white/10 overflow-hidden bg-[#0f1419]">
+            <div className="flex-1 border-t border-white/10 overflow-hidden bg-background">
                 <EPGTimeline channels={mockChannels} />
             </div>
         </div>

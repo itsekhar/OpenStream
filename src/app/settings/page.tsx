@@ -24,7 +24,7 @@ export default function SettingsPage() {
             <div className="space-y-6">
 
                 {/* Playback Section */}
-                <section className="bg-[#161b26] rounded-2xl p-6 border border-white/5 space-y-6">
+                <section className="bg-secondary rounded-2xl p-6 border border-white/5 space-y-6">
                     <h2 className="text-xl font-bold text-white flex items-center gap-2">
                         <Wifi className="w-5 h-5 text-accent" />
                         Playback & Data
@@ -55,7 +55,7 @@ export default function SettingsPage() {
 
 
                 {/* About Section */}
-                <section className="bg-[#161b26] rounded-2xl p-6 border border-white/5 space-y-6">
+                <section className="bg-secondary rounded-2xl p-6 border border-white/5 space-y-6">
                     <h2 className="text-xl font-bold text-white flex items-center gap-2">
                         <ShieldCheck className="w-5 h-5 text-accent" />
                         About
@@ -63,7 +63,7 @@ export default function SettingsPage() {
                     <div className="p-4 bg-white/5 rounded-xl border border-white/5 space-y-2">
                         <p className="text-sm text-muted-foreground">Version 1.2.0 (Stable)</p>
                         <p className="text-xs text-muted-foreground/50">
-                            Developed by <a href="https://www.linkedin.com/in/theshibaprasad/" target="_blank" className="hover:text-accent hover:underline">Shiba Prasad Swain</a>
+                            Developed by <a href="https://www.linkedin.com/in/lchandrasekhar/" target="_blank" className="hover:text-accent hover:underline">L Chandra Sekhar</a>
                         </p>
                     </div>
                 </section>

@@ -53,12 +53,12 @@ export default function EPGTimeline({ channels }: EPGTimelineProps) {
     };
 
     return (
-        <div className="flex flex-col h-full bg-[#0f1419] text-white">
+        <div className="flex flex-col h-full bg-background text-white">
             {/* Timeline Header */}
-            <div className="flex sticky top-0 z-20 bg-[#0f1419] border-b border-white/10 ml-20 md:ml-48 overflow-hidden pointer-events-none"> {/* Synced scroll handled by layout or manual sync */}
+            <div className="flex sticky top-0 z-20 bg-background border-b border-white/10 ml-20 md:ml-48 overflow-hidden pointer-events-none"> {/* Synced scroll handled by layout or manual sync */}
                 <div className="flex" style={{ transform: 'translateX(0px)' }}> {/* Placeholder for scroll sync logic if needed, simplify for now */}
                     {timeSlots.map((time, i) => (
-                        <div key={i} className="flex-shrink-0 border-r border-white/5 px-2 py-3 text-xs md:text-sm font-medium text-muted" style={{ width: HOUR_WIDTH }}>
+                        <div key={i} className="flex-shrink-0 border-r border-white/5 px-2 py-3 text-xs md:text-sm font-semibold text-muted/60" style={{ width: HOUR_WIDTH }}>
                             {time.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}
                         </div>
                     ))}
@@ -72,14 +72,14 @@ export default function EPGTimeline({ channels }: EPGTimelineProps) {
                 <div className="relative min-w-max">
                     {/* Current Time Line */}
                     <div
-                        className="absolute top-0 bottom-0 w-0.5 bg-red-500 z-30 pointer-events-none"
+                        className="absolute top-0 bottom-0 w-0.5 bg-accent z-30 pointer-events-none"
                         style={{ left: getPosition(currentTime.toISOString()) + sidebarOffset }} // Adjust for sidebar offset
                     />
 
                     {channels.map((channel) => (
                         <div key={channel.id} className="flex border-b border-white/5 hover:bg-white/5 transition-colors">
                             {/* Channel Sidebar (Sticky) */}
-                            <div className="sticky left-0 w-20 md:w-48 bg-[#0f1419] z-10 flex items-center gap-3 p-3 border-r border-white/10 shrink-0">
+                            <div className="sticky left-0 w-20 md:w-48 bg-background z-10 flex items-center gap-3 p-3 border-r border-white/10 shrink-0">
                                 <Image
                                     src={channel.logo}
                                     alt={channel.name}

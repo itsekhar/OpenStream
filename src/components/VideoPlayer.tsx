@@ -586,7 +586,7 @@ export default function VideoPlayer({ src, type, poster, className }: VideoPlaye
                             step="0.05"
                             value={isMuted ? 0 : volume}
                             onChange={handleVolumeChange}
-                            className="w-14 sm:w-20 h-1 bg-white/30 rounded-lg appearance-none cursor-pointer accent-blue-500"
+                            className="w-14 sm:w-20 h-1 bg-white/30 rounded-lg appearance-none cursor-pointer accent-accent"
                         />
                     </div>
                 </div>
@@ -628,7 +628,7 @@ export default function VideoPlayer({ src, type, poster, className }: VideoPlaye
                                     onClick={() => handleQualityChange('auto')}
                                     className={cn(
                                         "w-full px-4 py-3 text-left text-xs font-medium hover:bg-white/5 transition-colors flex items-center gap-3",
-                                        currentQuality === 'auto' ? "text-blue-400" : "text-gray-300"
+                                        currentQuality === 'auto' ? "text-accent" : "text-gray-300"
                                     )}
                                 >
                                     <Radio className="w-3 h-3" />
@@ -641,11 +641,11 @@ export default function VideoPlayer({ src, type, poster, className }: VideoPlaye
                                         onClick={() => handleQualityChange(q.id)}
                                         className={cn(
                                             "w-full px-4 py-2.5 text-left text-xs font-medium hover:bg-white/5 transition-colors flex justify-between items-center group",
-                                            currentQuality === q.id ? "text-blue-400" : "text-gray-300"
+                                            currentQuality === q.id ? "text-accent" : "text-gray-300"
                                         )}
                                     >
                                         <span className="group-hover:translate-x-1 transition-transform">{q.height}p</span>
-                                        {currentQuality === q.id && <div className="w-1.5 h-1.5 rounded-full bg-blue-400" />}
+                                        {currentQuality === q.id && <div className="w-1.5 h-1.5 rounded-full bg-accent" />}
                                     </button>
                                 ))}
                             </div>
@@ -695,7 +695,7 @@ export default function VideoPlayer({ src, type, poster, className }: VideoPlaye
                     <div className="flex gap-4">
                         <button
                             onClick={handleRetry}
-                            className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-all shadow-lg shadow-blue-900/20 active:scale-95 flex items-center gap-2"
+                            className="px-6 py-3 bg-accent hover:bg-accent/90 text-white font-semibold rounded-xl transition-all shadow-lg shadow-accent/25 active:scale-95 flex items-center gap-2"
                         >
                             Retry Stream
                         </button>

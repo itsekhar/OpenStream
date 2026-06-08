@@ -9,6 +9,18 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "OpenStream - Your Gateway to Free Streaming Entertainment",
   description: "OpenStream is a modern streaming aggregation platform that helps users discover and access free movies, TV shows, live channels, anime, documentaries, and other entertainment content from multiple free streaming sources in one place.",
+  applicationName: "OpenStream",
+  icons: {
+    icon: [
+      { url: "/OpenStream-favicon/favicon.ico" },
+      { url: "/OpenStream-favicon/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/OpenStream-favicon/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: [
+      { url: "/OpenStream-favicon/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
+  manifest: "/OpenStream-favicon/site.webmanifest",
   other: {
     "referrer": "no-referrer"
   }

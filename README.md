@@ -205,7 +205,7 @@ Software Engineer passionate about building modern web applications, scalable sy
 
 GitHub: https://github.com/itsekhar
 
-LinkedIn: https://www.linkedin.com/in/lchadrasekhar/
+LinkedIn: https://www.linkedin.com/in/lchandrasekhar/
 
 ---
 
